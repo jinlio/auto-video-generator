@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="template:media-width" content="1024">
+<meta name="template:media-height" content="1024">
+<style>
+  @font-face {
+    font-family: 'SourceHanSerifSC';
+    src: url('{{font_path_serif}}');
+    font-weight: normal;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: {{width}}px;
+    height: {{height}}px;
+    overflow: hidden;
+    font-family: 'SourceHanSerifSC', 'Noto Serif SC', 'SimSun', serif;
+    background: linear-gradient(180deg, #F5F5F5 0%, #E8E8E8 100%);
+  }
+  .container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+  }
+  .image-wrapper {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 50px;
+  }
+  .image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .text-area {
+    width: 100%;
+    text-align: center;
+  }
+  .sentence {
+    font-size: 42px;
+    line-height: 1.8;
+    color: #2C2C2C;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: #B8B8B8;
+    margin: 0 auto 20px;
+  }
+  .author {
+    font-size: 24px;
+    color: #999;
+    letter-spacing: 1px;
+  }
+  .brand {
+    font-size: 20px;
+    color: #BBB;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="image-wrapper">
+      <img src="{{image_path}}" alt="">
+    </div>
+    <div class="text-area">
+      <div class="sentence">{{sentence}}</div>
+      <div class="divider"></div>
+      <div class="author">{{author}}</div>
+      <div class="brand">{{brand}}</div>
+    </div>
+  </div>
+</body>
+</html>

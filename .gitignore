@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+output/
+*.mp4
+*.mp3
+*.wav
+*.png
+!templates/**/preview.png
+.env
+*.egg-info/
+dist/
+build/
+.venv/
+venv/

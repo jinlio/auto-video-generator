@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="template:media-width" content="1024">
+<meta name="template:media-height" content="1024">
+<style>
+  @font-face {
+    font-family: 'SourceHanSerifSC';
+    src: url('{{font_path_serif}}');
+    font-weight: normal;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: {{width}}px;
+    height: {{height}}px;
+    overflow: hidden;
+    font-family: 'SourceHanSerifSC', 'Noto Serif SC', serif;
+    color: #2a2a2a;
+    position: relative;
+    background: #e8e5e0;
+    background-image: url("{{image_path}}");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+  }
+  .title-area {
+    position: absolute;
+    width: 500px;
+    top: 38%;
+    transform: translateY(-50%);
+    right: 60px;
+    z-index: 1;
+  }
+  .title-content {
+    font-size: 72px;
+    font-weight: 600;
+    color: #2a2a2a;
+    letter-spacing: 6px;
+    text-align: right;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #2a2a2a;
+    text-shadow: -1px -1px 0 #ddd, 1px -1px 0 #ddd, -1px 1px 0 #ddd, 1px 1px 0 #ddd;
+  }
+  .text-area {
+    width: 100%;
+    position: absolute;
+    top: 68%;
+    z-index: 1;
+  }
+  .sentence {
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 2.0;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: 1px;
+    text-shadow: -1px -1px 0 #222, 1px -1px 0 #222, -1px 1px 0 #222, 1px 1px 0 #222;
+    padding: 0 80px;
+  }
+  .signature {
+    position: absolute;
+    font-size: 24px;
+    color: #333;
+    bottom: 20px;
+    right: 20px;
+    text-align: right;
+    text-shadow: -1px -1px 0 #ddd, 1px -1px 0 #ddd, -1px 1px 0 #ddd, 1px 1px 0 #ddd;
+  }
+</style>
+</head>
+<body>
+  <div class="title-area">
+    <div class="title-content">{{title}}</div>
+  </div>
+  <div class="text-area">
+    <div class="sentence">{{sentence}}</div>
+  </div>
+  <div class="signature">{{author}}</div>
+  <script>
+    var idx = Number("{{frame_index}}");
+    document.addEventListener('DOMContentLoaded', function() {
+      var t = document.querySelector('.title-area');
+      if (t) t.style.display = idx > 1 ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
